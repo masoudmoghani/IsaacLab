@@ -160,6 +160,9 @@ class PhysxCfg:
     gpu_max_particle_contacts: int = 2**20
     """Size of particle contacts stream buffer allocated in pinned host memory. Default is 2 ** 20."""
 
+    gpu_max_deformable_surface_contacts: int = 10485760
+    """Default is 10485760."""
+
 
 @configclass
 class RenderCfg:

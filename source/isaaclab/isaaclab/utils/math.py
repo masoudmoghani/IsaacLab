@@ -238,7 +238,7 @@ def convert_quat(quat: torch.Tensor | np.ndarray, to: Literal["xyzw", "wxyz"] = 
             return quat.roll(1, dims=-1)
 
 
-@torch.jit.script
+# @torch.jit.script
 def quat_conjugate(q: torch.Tensor) -> torch.Tensor:
     """Computes the conjugate of a quaternion.
 
@@ -253,7 +253,7 @@ def quat_conjugate(q: torch.Tensor) -> torch.Tensor:
     return torch.cat((q[..., 0:1], -q[..., 1:]), dim=-1).view(shape)
 
 
-@torch.jit.script
+# @torch.jit.script
 def quat_inv(q: torch.Tensor, eps: float = 1e-9) -> torch.Tensor:
     """Computes the inverse of a quaternion.
 
@@ -519,7 +519,7 @@ def quat_from_angle_axis(angle: torch.Tensor, axis: torch.Tensor) -> torch.Tenso
     return normalize(torch.cat([w, xyz], dim=-1))
 
 
-@torch.jit.script
+# @torch.jit.script
 def quat_mul(q1: torch.Tensor, q2: torch.Tensor) -> torch.Tensor:
     """Multiply two quaternions together.
 
@@ -621,7 +621,7 @@ def quat_box_plus(q: torch.Tensor, delta: torch.Tensor, eps: float = 1.0e-6) -> 
     return quat_unique(new_quat)
 
 
-@torch.jit.script
+# @torch.jit.script
 def quat_apply(quat: torch.Tensor, vec: torch.Tensor) -> torch.Tensor:
     """Apply a quaternion rotation to a vector.
 
@@ -791,7 +791,7 @@ def is_identity_pose(pos: torch.tensor, rot: torch.tensor) -> bool:
     return torch.allclose(pos, pos_identity) and torch.allclose(rot, rot_identity)
 
 
-@torch.jit.script
+# @torch.jit.script
 def combine_frame_transforms(
     t01: torch.Tensor, q01: torch.Tensor, t12: torch.Tensor | None = None, q12: torch.Tensor | None = None
 ) -> tuple[torch.Tensor, torch.Tensor]:

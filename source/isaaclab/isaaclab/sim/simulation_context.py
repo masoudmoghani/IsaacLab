@@ -781,6 +781,8 @@ class SimulationContext(_SimulationContext):
         physx_scene_api.CreateMinVelocityIterationCountAttr(self.cfg.physx.min_velocity_iteration_count)
         physx_scene_api.CreateMaxVelocityIterationCountAttr(self.cfg.physx.max_velocity_iteration_count)
 
+        physx_scene_api.GetGpuMaxDeformableSurfaceContactsAttr().Set(self.cfg.physx.gpu_max_deformable_surface_contacts)
+
         # create the default physics material
         # this material is used when no material is specified for a primitive
         # check: https://docs.omniverse.nvidia.com/extensions/latest/ext_physics/simulation-control/physics-settings.html#physics-materials
